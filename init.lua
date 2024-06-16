@@ -1,13 +1,13 @@
-local function aux_f(vals, separator)
-  local full
+local function aux_f(xs, separator)
+  local result
   do
     local acc = ""
-    for _, x in ipairs(vals) do
-      acc = (x .. separator)
+    for _, x in ipairs(xs) do
+      acc = (acc .. x .. separator)
     end
-    full = acc
+    result = acc
   end
-  return full:sub(1, -2)
+  return result:sub(1, -2)
 end
 local function size(width, height)
   return ("size" .. "[" .. aux_f({width, height}, ",") .. "]")

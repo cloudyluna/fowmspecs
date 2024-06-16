@@ -1,6 +1,7 @@
-(fn aux-f [vals separator]
-  (let [full (accumulate [acc "" _ x (ipairs vals)] (.. x separator))]
-    (full:sub 1 -2)))
+(fn aux-f [xs separator]
+  (let [result (accumulate [acc "" _ x (ipairs xs)]
+                 (.. acc x separator))]
+    (result:sub 1 -2)))
 
 (macro f-field [[name separator] & rest]
   `(.. ,name "[" (aux-f ,rest ,separator) "]"))
