@@ -34,6 +34,9 @@
   "Support only 3 or 4. Defaults to 4 if nil or invalid version."
   (.. "formspec_version[" (get-version ?version) "]"))
 
+(lambda field [{:x x :y y :w w :h h :name name :label lbl :default default}]
+  (.. "field[" x "," y ";" w "," h ";" name ";" lbl ";" default "]"))
+
 (macro def-app-frame [{:?version version
                        :?size ?size
                        :?position ?position
@@ -47,7 +50,8 @@
 
 (->> (def-app-frame {}
        (label 4 2 "yes!")
-       (label 2 2 "woohoo!"))
+       (label 2 2 "woohoo!")
+       (field {:x 0.375 :y 1.25 :w 5.25 :h 0.8 :name "number" :label "Number" :default 0}))
      
      (dump)
      (print))

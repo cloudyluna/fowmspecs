@@ -39,4 +39,22 @@ end
 local function formspec_version(_3fversion)
   return ("formspec_version[" .. get_version(_3fversion) .. "]")
 end
-return print(dump({formspec_version(), (nil or "size[0,0]"), (nil or "position[0,0]"), (nil or "anchor[0,0]"), label(4, 2, "yes!"), label(2, 2, "woohoo!")}))
+local function field(_2_)
+  local _arg_3_ = _2_
+  local x = _arg_3_["x"]
+  local y = _arg_3_["y"]
+  local w = _arg_3_["w"]
+  local h = _arg_3_["h"]
+  local name = _arg_3_["name"]
+  local lbl = _arg_3_["label"]
+  local default = _arg_3_["default"]
+  _G.assert((nil ~= default), "Missing argument default on init.fnl:37")
+  _G.assert((nil ~= lbl), "Missing argument lbl on init.fnl:37")
+  _G.assert((nil ~= name), "Missing argument name on init.fnl:37")
+  _G.assert((nil ~= h), "Missing argument h on init.fnl:37")
+  _G.assert((nil ~= w), "Missing argument w on init.fnl:37")
+  _G.assert((nil ~= y), "Missing argument y on init.fnl:37")
+  _G.assert((nil ~= x), "Missing argument x on init.fnl:37")
+  return ("field[" .. x .. "," .. y .. ";" .. w .. "," .. h .. ";" .. name .. ";" .. lbl .. ";" .. default .. "]")
+end
+return print(dump({formspec_version(), (nil or "size[0,0]"), (nil or "position[0,0]"), (nil or "anchor[0,0]"), label(4, 2, "yes!"), label(2, 2, "woohoo!"), field({x = 0.375, y = 1.25, w = 5.25, h = 0.8, name = "number", label = "Number", default = 0})}))
