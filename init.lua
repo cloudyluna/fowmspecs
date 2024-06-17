@@ -1,4 +1,4 @@
-local function aux_f(xs, separator)
+local function f_field_aux(xs, separator)
   local result
   do
     local acc = ""
@@ -10,16 +10,31 @@ local function aux_f(xs, separator)
   return result:sub(1, -2)
 end
 local function size(width, height)
-  return ("size" .. "[" .. aux_f({width, height}, ",") .. "]")
+  return ("size" .. "[" .. f_field_aux({width, height}, ",") .. "]")
 end
 local function label(x, y, text)
-  return ("label[" .. x .. "," .. y .. ";" .. text .. "]")
+  return ("label" .. "[" .. f_field_aux({x, y, text}, ",") .. "]")
 end
 local function position(x, y)
-  return ("position" .. "[" .. aux_f({x, y}, ",") .. "]")
+  return ("position" .. "[" .. f_field_aux({x, y}, ",") .. "]")
 end
 local function anchor(x, y)
-  return ("anchor" .. "[" .. aux_f({x, y}, ",") .. "]")
+  return ("anchor" .. "[" .. f_field_aux({x, y}, ",") .. "]")
+end
+local function get_version(_3fversion)
+  local default_version = 4
+  local valid_versions = {3, default_version}
+  local res1 = default_version
+  for _, vver in ipairs(valid_versions) do
+    if (vver == (_3fversion or default_version)) then
+      res1 = vver
+    else
+    end
+  end
+  return res1
+end
+local function formspec_version(_3fversion)
+  return ("formspec_version[" .. get_version(_3fversion) .. "]")
 end
 local f
 do
@@ -27,20 +42,6 @@ do
   do
     tokens_4_auto = label(4, 2, "yes!")
   end
-  f = {"formspec_version[4]", size(6, 4.2), position(2, 1), anchor(2, 2), tokens_4_auto}
+  f = {formspec_version(), size(6, 4.2), position(2, 1), anchor(2, 2), tokens_4_auto}
 end
-
-function dump(o)
-   if type(o) == 'table' then
-      local s = '{ '
-      for k,v in pairs(o) do
-         if type(k) ~= 'number' then k = '"'..k..'"' end
-         s = s .. '['..k..'] = ' .. dump(v) .. ','
-      end
-      return s .. '} '
-   else
-      return tostring(o)
-   end
-end
-
-print(dump(f))
+return print(dump(f))
