@@ -9,8 +9,11 @@
 (fn size [width height]
   (f-field ["size" ","] width height))
 
-(fn label [x y text]
+(fn label-unesc [x y text]
   (.. "label[" x "," y ";" text "]"))
+
+(fn label [x y text]
+  (label-unesc x y (minetest.formspec_escape text)))
 
 (fn position [x y]
   (f-field ["position" ","] x y))
@@ -44,7 +47,7 @@
 
 (->> (def-app-frame {}
        (label 4 2 "yes!")
-       (label 2 2 "whoot"))
+       (label 2 2 "woohoo!"))
      
      (dump)
      (print))
