@@ -36,11 +36,4 @@ end
 local function formspec_version(_3fversion)
   return ("formspec_version[" .. get_version(_3fversion) .. "]")
 end
-local function _2_(...)
-  local fields_4_auto
-  do
-    fields_4_auto = label(4, 2, "yes!")
-  end
-  return {formspec_version(), (nil or "size[0,0]"), (nil or "position[0,0]"), (nil or "anchor[0,0]"), fields_4_auto}
-end
-return print(dump(_2_(...)))
+return print(dump({formspec_version(), (nil or "size[0,0]"), (nil or "position[0,0]"), (nil or "anchor[0,0]"), label(4, 2, "yes!"), label(2, 2, "whoot")}))

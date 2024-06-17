@@ -35,17 +35,16 @@
                        :?size ?size
                        :?position ?position
                        :?anchor ?anchor} & fields]
-  `(let [fields# (do ,(unpack fields))]
-     [(formspec-version ,version)
-      (or ,?size "size[0,0]")
-      (or ,?position "position[0,0]")
-      (or ,?anchor "anchor[0,0]")
+  `[(formspec-version ,version)
+    (or ,?size "size[0,0]")
+    (or ,?position "position[0,0]")
+    (or ,?anchor "anchor[0,0]")
 
-      fields#]))
-
+    ,(unpack fields)])
 
 (->> (def-app-frame {}
-       (label 4 2 "yes!"))
+       (label 4 2 "yes!")
+       (label 2 2 "whoot"))
      
      (dump)
      (print))
