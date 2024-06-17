@@ -73,4 +73,8 @@ local function button(_4_)
   _G.assert((nil ~= x), "Missing argument x on init.fnl:40")
   return ("button[" .. x .. "," .. y .. ";" .. w .. "," .. h .. ";" .. name .. ";" .. lbl .. "]")
 end
-return print(dump({formspec_version(3), (size(6, 3.476) or size(0, 0)), (nil or position(0, 0)), (nil or anchor(0, 0)), label(4, 2, "yes!"), label(2, 2, "woohoo!"), field({x = 0.375, y = 1.25, w = 5.25, h = 0.8, name = "number", label = "Number", default = 0}), button({x = 1.5, y = 2.3, w = 3, h = 0.8, name = "guess", label = "Guess"})}))
+local function _6_(...)
+  local formspec_4_auto = {formspec_version(), (size(6, 3.476) or size(0, 0)), (nil or position(0, 0)), (nil or anchor(0, 0)), label(4, 2, "yes!"), label(2, 2, "woohoo!"), field({x = 0.375, y = 1.25, w = 5.25, h = 0.8, name = "number", label = "Number", default = 0}), button({x = 1.5, y = 2.3, w = 3, h = 0.8, name = "guess", label = "Guess"})}
+  return formspec_4_auto
+end
+return print(dump(_6_(...)))

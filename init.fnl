@@ -39,19 +39,24 @@
 
 (lambda button [{:x x :y y :w w :h h :name name :label lbl}]
   (.. "button[" x "," y ";" w "," h ";" name ";" lbl "]"))
-(macro def-app-frame [{:version version
+
+(macro def-app-frame [{:name name
+                       :version version
                        :size ?size
                        :position ?pos
                        :anchor ?anchor}
                       & fields]
-  `[(formspec-version ,version)
-    (or ,?size (size 0 0))
-    (or ,?pos (position 0 0))
-    (or ,?anchor (anchor 0 0))
+  `(let [formspec#
+          [(formspec-version ,version)
+           (or ,?size (size 0 0))
+           (or ,?pos (position 0 0))
+           (or ,?anchor (anchor 0 0))
 
-    ,(unpack fields)])
+           ,(unpack fields)
+           ]]
+     formspec#))
 
-(->> (def-app-frame {:version 4
+(->> (def-app-frame {:name 'fowmspec
                      :size (size 6 3.476)}
        (label 4 2 "yes!")
        (label 2 2 "woohoo!")
