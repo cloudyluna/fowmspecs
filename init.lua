@@ -13,7 +13,7 @@ local function size(width, height)
   return ("size" .. "[" .. f_field_aux({width, height}, ",") .. "]")
 end
 local function label(x, y, text)
-  return ("label" .. "[" .. f_field_aux({x, y, text}, ",") .. "]")
+  return ("label[" .. x .. "," .. y .. ";" .. text .. "]")
 end
 local function position(x, y)
   return ("position" .. "[" .. f_field_aux({x, y}, ",") .. "]")
@@ -36,12 +36,11 @@ end
 local function formspec_version(_3fversion)
   return ("formspec_version[" .. get_version(_3fversion) .. "]")
 end
-local f
-do
-  local tokens_4_auto
+local function _2_(...)
+  local fields_4_auto
   do
-    tokens_4_auto = label(4, 2, "yes!")
+    fields_4_auto = label(4, 2, "yes!")
   end
-  f = {formspec_version(), size(6, 4.2), position(2, 1), anchor(2, 2), tokens_4_auto}
+  return {formspec_version(), (nil or "size[0,0]"), (nil or "position[0,0]"), (nil or "anchor[0,0]"), fields_4_auto}
 end
-return print(dump(f))
+return print(dump(_2_(...)))

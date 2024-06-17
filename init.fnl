@@ -10,7 +10,7 @@
   (f-field ["size" ","] width height))
 
 (fn label [x y text]
-  (f-field ["label" ","] x y text))
+  (.. "label[" x "," y ";" text "]"))
 
 (fn position [x y]
   (f-field ["position" ","] x y))
@@ -24,22 +24,28 @@
     (var res1 default-version)
     (each [_ vver (ipairs valid-versions)]
       (when (= vver (or ?version default-version))
-          (set res1 vver)))
+        (set res1 vver)))
     res1))
 
 (lambda formspec-version [?version]
   "Support only 3 or 4. Defaults to 4 if nil or invalid version."
   (.. "formspec_version[" (get-version ?version) "]"))
 
-(macro def-app-frame [[formspec-version size position anchor] & body]
-  `(let [tokens# (do ,(unpack body))]
-     [,formspec-version ,size ,position ,anchor tokens#]))
+(macro def-app-frame [{:?version version
+                       :?size ?size
+                       :?position ?position
+                       :?anchor ?anchor} & fields]
+  `(let [fields# (do ,(unpack fields))]
+     [(formspec-version ,version)
+      (or ,?size "size[0,0]")
+      (or ,?position "position[0,0]")
+      (or ,?anchor "anchor[0,0]")
+
+      fields#]))
 
 
-(var f (def-app-frame [(formspec-version)
-                       (size 6 4.2)
-                       (position 2 1)
-                       (anchor 2 2)]
-         (label 4 2 "yes!")))
-
-(print (dump f))
+(->> (def-app-frame {}
+       (label 4 2 "yes!"))
+     
+     (dump)
+     (print))
