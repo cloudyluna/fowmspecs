@@ -57,4 +57,20 @@ local function field(_2_)
   _G.assert((nil ~= x), "Missing argument x on init.fnl:37")
   return ("field[" .. x .. "," .. y .. ";" .. w .. "," .. h .. ";" .. name .. ";" .. lbl .. ";" .. default .. "]")
 end
-return print(dump({formspec_version(), (nil or "size[0,0]"), (nil or "position[0,0]"), (nil or "anchor[0,0]"), label(4, 2, "yes!"), label(2, 2, "woohoo!"), field({x = 0.375, y = 1.25, w = 5.25, h = 0.8, name = "number", label = "Number", default = 0})}))
+local function button(_4_)
+  local _arg_5_ = _4_
+  local x = _arg_5_["x"]
+  local y = _arg_5_["y"]
+  local w = _arg_5_["w"]
+  local h = _arg_5_["h"]
+  local name = _arg_5_["name"]
+  local lbl = _arg_5_["label"]
+  _G.assert((nil ~= lbl), "Missing argument lbl on init.fnl:40")
+  _G.assert((nil ~= name), "Missing argument name on init.fnl:40")
+  _G.assert((nil ~= h), "Missing argument h on init.fnl:40")
+  _G.assert((nil ~= w), "Missing argument w on init.fnl:40")
+  _G.assert((nil ~= y), "Missing argument y on init.fnl:40")
+  _G.assert((nil ~= x), "Missing argument x on init.fnl:40")
+  return ("button[" .. x .. "," .. y .. ";" .. w .. "," .. h .. ";" .. name .. ";" .. lbl .. "]")
+end
+return print(dump({formspec_version(3), (size(6, 3.476) or size(0, 0)), (nil or position(0, 0)), (nil or anchor(0, 0)), label(4, 2, "yes!"), label(2, 2, "woohoo!"), field({x = 0.375, y = 1.25, w = 5.25, h = 0.8, name = "number", label = "Number", default = 0}), button({x = 1.5, y = 2.3, w = 3, h = 0.8, name = "guess", label = "Guess"})}))

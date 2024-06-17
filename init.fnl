@@ -37,21 +37,31 @@
 (lambda field [{:x x :y y :w w :h h :name name :label lbl :default default}]
   (.. "field[" x "," y ";" w "," h ";" name ";" lbl ";" default "]"))
 
-(macro def-app-frame [{:?version version
-                       :?size ?size
-                       :?position ?position
-                       :?anchor ?anchor} & fields]
+(lambda button [{:x x :y y :w w :h h :name name :label lbl}]
+  (.. "button[" x "," y ";" w "," h ";" name ";" lbl "]"))
+(macro def-app-frame [{:version version
+                       :size ?size
+                       :position ?pos
+                       :anchor ?anchor}
+                      & fields]
   `[(formspec-version ,version)
-    (or ,?size "size[0,0]")
-    (or ,?position "position[0,0]")
-    (or ,?anchor "anchor[0,0]")
+    (or ,?size (size 0 0))
+    (or ,?pos (position 0 0))
+    (or ,?anchor (anchor 0 0))
 
     ,(unpack fields)])
 
-(->> (def-app-frame {}
+(->> (def-app-frame {:version 4
+                     :size (size 6 3.476)}
        (label 4 2 "yes!")
        (label 2 2 "woohoo!")
-       (field {:x 0.375 :y 1.25 :w 5.25 :h 0.8 :name "number" :label "Number" :default 0}))
+       (field {:x 0.375 :y 1.25
+               :w 5.25 :h 0.8
+               :name "number" :label "Number"
+               :default 0})
+       (button {:x 1.5 :y 2.3
+                :w 3 :h 0.8
+                :name "guess" :label "Guess"}))
      
      (dump)
      (print))
